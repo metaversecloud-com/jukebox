@@ -4,7 +4,11 @@ export const getCredentials = (query: any): Credentials => {
   const requiredFields = ["interactiveNonce", "interactivePublicKey", "urlSlug", "visitorId"];
   const missingFields = requiredFields.filter((variable) => !query[variable]);
   if (missingFields.length > 0) {
-    throw new Error(`Missing required body parameters: ${missingFields.join(", ")}`);
+    // Happens when the app is opened outside a Topia iframe. A bad request, not a server failure.
+    throw Object.assign(new Error(`Missing required body parameters: ${missingFields.join(", ")}`), {
+      status: 400,
+      expected: true,
+    });
   }
 
   return {
