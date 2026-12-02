@@ -1,4 +1,5 @@
 import yt from "../../external/google.js";
+import { errorHandler } from "../errorHandler.js";
 
 const YTDurationToMilliseconds = (isoDurationString: string) => {
   const regex =
@@ -27,7 +28,7 @@ const YTDurationToMilliseconds = (isoDurationString: string) => {
 
     return milliseconds;
   } catch (error) {
-    console.error(`Error parsing ISO 8601 duration (${isoDurationString}):`, error);
+    errorHandler({ error, functionName: "YTDurationToMilliseconds", message: "Error parsing ISO 8601 duration" });
     return 0;
   }
 };
@@ -59,7 +60,7 @@ async function checkYouTubeLinksExist(videoIds) {
       return [];
     }
   } catch (error) {
-    console.error("Error fetching video details:", error);
+    errorHandler({ error, functionName: "checkYouTubeLinksExist", message: "Error fetching video details" });
     return [];
   }
 }

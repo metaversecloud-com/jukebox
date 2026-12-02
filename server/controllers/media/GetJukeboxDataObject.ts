@@ -30,7 +30,7 @@ export default async function GetJukeboxDataObject(req: Request, res: Response) 
         .then()
         .catch(() => console.error("Error sending analytics for views"));
 
-      const isAdmin = checkIsAdmin(credentials);
+      const isAdmin = await checkIsAdmin(credentials);
       if (isAdmin) {
         const videoIds = await getAvailableVideos(jukeboxAsset.dataObject.catalog);
         jukeboxAsset.dataObject.catalog = jukeboxAsset.dataObject.catalog.map((video) => {

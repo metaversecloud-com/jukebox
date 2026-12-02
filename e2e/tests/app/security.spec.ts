@@ -109,7 +109,6 @@ test("skipping past songs gone from YouTube stops the jukebox and tells open dra
 });
 
 test("opening the drawer as a player doesn't spend YouTube quota", async ({ page, world }) => {
-  test.fail(true, `${BUG} #9: checkIsAdmin isn't awaited, so every drawer open checks the catalog on YouTube`);
   const own = video(`quota-${world.urlSlug}`, "Quota Song");
   await world.seed({ assetData: jukeboxData({ catalog: [own] }) });
 
